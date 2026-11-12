@@ -13,9 +13,11 @@ import org.example.casodeuso2.repository.CurralRepository;
 import org.example.casodeuso2.repository.EventoAmbientalRepository;
 import org.example.casodeuso2.service.AmbienteService;
 import org.example.casodeuso2.service.ESP32Service;
+import org.example.casodeuso2.service.SensorService;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.Optional;
 
 
@@ -28,12 +30,14 @@ public class MQTTListener {
     private final ESP32Service esp32Service;
     private final EventoAmbientalRepository eventoAmbientalRepository;
     private final CurralRepository curralRepository;
+    private final SensorService sensorService;
     private final ObjectMapper mapper;
 
     public MQTTListener(MqttClient cliente,
                         MQTTProperties properties,
                         AmbienteService ambienteService,
                         ESP32Service esp32Service, EventoAmbientalRepository eventoAmbientalRepository, CurralRepository curralRepository,
+                        SensorService sensorService,
                         ObjectMapper mapper) {
 
         this.cliente = cliente;
@@ -42,6 +46,7 @@ public class MQTTListener {
         this.esp32Service = esp32Service;
         this.eventoAmbientalRepository = eventoAmbientalRepository;
         this.curralRepository = curralRepository;
+        this.sensorService = sensorService;
         this.mapper = mapper;
     }
 
