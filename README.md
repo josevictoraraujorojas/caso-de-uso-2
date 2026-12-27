@@ -1,5 +1,7 @@
 # Backend — Caso de Uso 2: Monitoramento Ambiental
 
+**Java 17 · Spring Boot 4.0.5 · MQTT · InfluxDB · Neo4j**
+
 Este repositório integra o backend do segundo caso de uso do TCC sobre IoT integrado a bancos de dados de séries temporais e bancos orientados a grafos no IF Goiano – Campus Urutaí.
 
 ## Objetivo
@@ -40,28 +42,54 @@ O firmware publica as medições pelo tópico MQTT `ambientedata`, conforme a co
 
 ## Tecnologias da arquitetura
 
-- Java e Spring Boot, para a camada de aplicação, conforme a implementação do backend;
-- MQTT, para comunicação com o dispositivo;
-- InfluxDB, para armazenamento de séries temporais;
-- Neo4j, para entidades e relacionamentos.
+| Tecnologia | Versão / dependência | Papel |
+| --- | --- | --- |
+| Java | 17 | Linguagem e ambiente de execução |
+| Spring Boot | 4.0.5 | Aplicação back-end e APIs REST |
+| Eclipse Paho | 1.2.5 | Cliente MQTT |
+| InfluxDB Java Client | 6.6.0 | Acesso ao banco de séries temporais |
+| Spring Data Neo4j | Gerenciada pelo Spring Boot | Persistência e consulta de grafos |
+| ModelMapper | 3.0.0 | Mapeamento de objetos |
+| Springdoc OpenAPI | 3.0.1 | Documentação interativa da API |
+| Maven Wrapper | Incluído no repositório | Build e execução |
+
+Versões declaradas em [pom.xml](pom.xml).
 
 ## Configuração e execução
 
-Configure os endereços, portas, credenciais e identificadores dos serviços de mensageria e armazenamento utilizados pela aplicação. Mantenha credenciais fora do repositório.
+**Pré-requisitos:** JDK 17, acesso a um broker MQTT e instâncias autorizadas do InfluxDB e do Neo4j.
 
-Se o projeto utilizar Maven, o comando de execução habitual é:
+As propriedades da aplicação encontram-se em `src/main/resources/application.properties`. Configure os valores para o seu próprio ambiente, preferencialmente em um arquivo de configuração externo que não seja versionado.
+
+| Grupo | Propriedades |
+| --- | --- |
+| MQTT | `mqtt.broker`, `mqtt.client-id`, `mqtt.topics`, `mqtt.qos` |
+| InfluxDB | `influx.url`, `influx.org`, `influx.bucket`, `influx.token` |
+| Neo4j | `spring.neo4j.uri`, `spring.neo4j.authentication.username`, `spring.neo4j.authentication.password` |
+
+Não reutilize tokens ou senhas de terceiros e não publique credenciais reais. As configurações sensíveis devem ser definidas localmente em um ambiente autorizado.
+
+O projeto inclui o Maven Wrapper. Após configurar os serviços, execute na raiz:
+
+**Linux/macOS**
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-No Windows:
+**Windows (PowerShell)**
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-Antes de executar, confira o `pom.xml`, os arquivos de configuração e os requisitos de Java e dos serviços externos. As instruções específicas do código têm prioridade sobre estes exemplos gerais.
+Para executar a suíte de testes disponível:
+
+```bash
+./mvnw test
+```
+
+No Windows, utilize `.\mvnw.cmd test`. Testes que dependem dos serviços externos exigem os respectivos ambientes de teste configurados.
 
 ## Relação com o firmware
 
@@ -81,3 +109,7 @@ Após iniciar a aplicação, acesse a documentação interativa:
 - **Especificação OpenAPI (JSON):** http://localhost:8080/v3/api-docs
 
 Se a aplicação estiver configurada em outra porta, substitua `8080` pela porta utilizada. O Springdoc identifica os endpoints dos controllers e gera os esquemas dos DTOs usados como parâmetros e respostas.
+
+## Projeto relacionado
+
+Este repositório é parte da arquitetura IoT híbrida avaliada no TCC. Consulte também o [outro caso de uso](https://github.com/josevictoraraujorojas/caso-de-uso-1) para conhecer a aplicação da mesma proposta em um cenário diferente.
